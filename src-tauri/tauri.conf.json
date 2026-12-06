@@ -1,0 +1,139 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GlassTop",
+  "version": "0.5.1",
+  "identifier": "com.glasstop.shell",
+  "build": {
+    "beforeDevCommand": "npm.cmd run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm.cmd run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "menubar",
+        "title": "GlassTop Menu Bar",
+        "url": "/?view=menubar",
+        "width": 1920,
+        "height": 28,
+        "x": 0,
+        "y": 0,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": true
+      },
+      {
+        "label": "menubar-menu",
+        "title": "GlassTop Menu Popup",
+        "url": "/?view=menubar-menu",
+        "width": 236,
+        "height": 300,
+        "x": 8,
+        "y": 34,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": false
+      },
+      {
+        "label": "dock",
+        "title": "GlassTop Dock",
+        "url": "/?view=dock",
+        "width": 1200,
+        "height": 400,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": true
+      },
+      {
+        "label": "spotlight",
+        "title": "GlassTop Spotlight",
+        "url": "/?view=spotlight",
+        "width": 680,
+        "height": 480,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": false
+      },
+      {
+        "label": "control-center",
+        "title": "GlassTop Control Center",
+        "url": "/?view=control-center",
+        "width": 376,
+        "height": 560,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": false
+      },
+      {
+        "label": "wallpaper",
+        "title": "GlassTop Live Wallpaper",
+        "url": "/?view=wallpaper",
+        "width": 1920,
+        "height": 1080,
+        "x": 0,
+        "y": 0,
+        "decorations": false,
+        "transparent": false,
+        "shadow": false,
+        "alwaysOnTop": false,
+        "skipTaskbar": true,
+        "resizable": false,
+        "visible": false
+      },
+      {
+        "label": "studio",
+        "title": "GlassTop Customization Studio",
+        "url": "/?view=studio",
+        "width": 1060,
+        "height": 720,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "resizable": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ]
+  }
+}

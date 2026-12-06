@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --glass-tint-r: 22;
+  --glass-tint-g: 22;
+  --glass-tint-b: 26;
+  --glass-opacity: 0.65;
+  --glass-blur: 24px;
+  --glass-saturation: 165%;
+  --glass-border-opacity: 0.14;
+  --glass-border-width: 1px;
+  --glass-radius: 22px;
+  --glass-shadow-alpha: 0.48;
+  --glass-accent: #60a5fa;
+  --glass-accent-glow: 0 0 0 transparent;
+  --glass-text-alpha: 0.95;
+  --glass-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --glass-noise: none;
+  font-family: var(--glass-font);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--glass-font);
+  color: rgba(255, 255, 255, var(--glass-text-alpha));
+}
+
+.glass-surface {
+  background-color: rgba(
+    var(--glass-tint-r),
+    var(--glass-tint-g),
+    var(--glass-tint-b),
+    var(--glass-opacity)
+  );
+  background-image: var(--glass-noise);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  border: var(--glass-border-width) solid rgba(255, 255, 255, var(--glass-border-opacity));
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, var(--glass-shadow-alpha)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    var(--glass-accent-glow);
+}
+
+/* Hardware-accelerated native DWM Acrylic overlay (avoids redundant CSS backdrop-filter double-blur lag) */
+.glass-surface-native {
+  background-color: rgba(
+    var(--glass-tint-r),
+    var(--glass-tint-g),
+    var(--glass-tint-b),
+    var(--glass-opacity)
+  );
+  background-image: var(--glass-noise);
+  border: var(--glass-border-width) solid rgba(255, 255, 255, var(--glass-border-opacity));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--glass-accent-glow);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, calc(var(--glass-border-opacity) * 0.85));
+}
+
+.glass-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+.glass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.14s ease;
+}
+
+.glass-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

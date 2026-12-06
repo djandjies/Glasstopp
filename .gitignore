@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+*.pdb
+*.exe
+*.dll
+*.msi
+
+# Machine-specific Cargo toolchain config & local runtime config
+.cargo/
+src-tauri/.cargo/
+GlassTop/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
