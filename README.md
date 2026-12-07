@@ -1,47 +1,64 @@
 # GlassTop
 
-A lightweight, high-performance **macOS-inspired frosted-glass desktop shell & overlay for Windows 10 / 11**, built with **Tauri v2 (Rust + Win32)** and **React 19 + TypeScript + Tailwind CSS v4**.
+A macOS-style frosted glass desktop overlay for Windows 10 and 11, built with Tauri v2, Rust, and React.
 
-## Features
+It gives you a clean top menu bar, a magnifying dock, Spotlight search, a Control Center, and a built-in live wallpaper engine without feeling heavy on your PC.
 
-- **Frosted Glass Menu Bar**
-  - Floating or edge-docked top bar with native Windows `SHAppBarMessage` screen reservation.
-  - Dedicated floating popups for the **Black Hole System Menu**, **Active App / Desktop Menu**, **File / Edit / View / Window**, and QoL tools.
-  - Live system indicators: Wi-Fi, Battery, Volume / Sound Output switcher, Active Media pill, Clock, and customizable QoL pills.
-- **Interactive Magnifying Dock**
-  - Parabolic hover magnification, per-region click-through (`WS_EX_TRANSPARENT` / hit-rect sync), and bottom/left/right positioning.
-  - Pin any installed app (via 1-click Pin Browser, Spotlight, right-click **Pin to Dock**, or drag-and-drop).
-  - Full window controls: Focus, New Window, Minimize, Close App, Force Quit, custom icons, and live Recycle Bin badge.
-- **Ultra-Fast Spotlight Search (`Alt+Space`)**
-  - Sub-2ms instant search across installed apps, running windows, Windows Settings, live math calculator, and quick web searches.
-- **4-Tab Control Center (`Controls` | `Audio` | `Music` | `Wi-Fi`)**
-  - **Controls:** Wi-Fi, Bluetooth, Dark/Light Mode, Do Not Disturb, Display Brightness, Sound, and Now Playing mini-card.
-  - **Audio:** Native Windows Sound Output Device switcher (speakers, monitors, headsets, virtual cables) + Master Volume & Volume Mixer shortcut.
-  - **Music:** Full active music player with album artwork (GSMTC + HD fallback), live timeline, transport & seek controls, and quick launchers.
-  - **Wi-Fi:** Live scan of available & saved networks with 1-click connect/disconnect.
-- **Wallpaper Engine & Live Wallpapers**
-  - **Public Library (1M+):** Search Wallhaven + Reddit with smart anime/gaming alias expansion, aspect-ratio/category filters, and pagination.
-  - **Live Wallpapers:** Render 1080p/4K MP4/WebM/GIF videos or 8 built-in 60fps animated shaders behind desktop icons (Windows 10 & Windows 11 24H2/26H2 Raised Desktop), with an online live wallpaper search catalog and **0% GPU auto-pause in fullscreen games**.
-- **Customization Studio & 23 QoL Addons**
-  - 8 glass theme presets, blur/opacity/accent/typography tuning, Pomodoro timer, Stopwatch, Clipboard History, Quick Notes, Emoji Picker, Color Hex Picker, Window Opacity dimmer, Caffeine mode, Hide Desktop Icons, RAM Cleaner, and more.
-- **Crash-Proof Taskbar Watchdog**
-  - Native Windows process watchdog automatically restores the Windows taskbar and desktop icons in `<1ms` even if GlassTop is force-ended in Task Manager.
+## Download
 
-## Building from Source
+Grab the latest Windows installer (`GlassTop_*_x64-setup.exe`) from the [Releases](https://github.com/djandjies/glasstopp/releases) page and run it.
 
-### Prerequisites
+Requires Windows 10 or 11 (64-bit).
+
+## What's in it
+
+### Menu Bar
+- Floating or edge-docked top bar that reserves screen space so maximized windows don't go behind it
+- Working app and system dropdowns (active window controls, File/Edit/View/Window, power menu)
+- Live status icons and optional mini widgets (Wi-Fi, battery, volume, now playing, weather, crypto, clock, Pomodoro, notes, clipboard history, and more)
+
+### Dock
+- Smooth hover magnification, bottom/left/right placement, and auto-hide support
+- Pin any installed app from the pin browser, Spotlight, right-click menu, or drag and drop
+- Window controls right from the dock (focus, new window, minimize, close, force quit) plus a live Recycle Bin icon
+
+### Control Center
+- Quick toggles for Wi-Fi, Bluetooth, Dark/Light mode, Focus (Do Not Disturb), screen brightness, and volume
+- Audio tab with a Windows output device switcher (speakers, headset, monitor, etc.) and a 5-channel ambient sound mixer (rain, wind, fireplace, etc.)
+- Music tab with album art, timeline, and playback controls for whatever is playing on your PC
+- Built-in Wi-Fi scanner and quick connect
+
+### Spotlight (`Alt+Space`)
+- Fast search across installed apps, open windows, and Windows settings
+- Built-in calculator, quick web search, and system actions
+
+### Live Wallpapers & Desktop Widgets
+- 18 built-in 60fps shaders plus support for custom MP4/WebM/GIF videos rendered behind your desktop icons
+- Searchable static and live wallpaper library right inside GlassTop Studio
+- Optional desktop overlays (clock, music player, weather, system stats)
+- Automatically pauses when you're in a fullscreen game or video
+
+### Studio & Safety
+- GlassTop Studio lets you tweak themes, blur, opacity, accents, widgets, shortcuts, and save profile snapshots
+- Works cleanly across 100% to 200% Windows display scaling and auto-adjusts when you switch monitors
+- Runs a detached watchdog in the background so your Windows taskbar and desktop icons always restore if GlassTop exits or gets closed in Task Manager
+
+## Building from source
+
+You'll need:
 - [Node.js](https://nodejs.org/) (v18+)
-- [Rust](https://rustup.rs/) (stable toolchain)
-- WebView2 Runtime (pre-installed on Windows 10/11)
+- [Rust](https://rustup.rs/) (stable)
+- WebView2 Runtime (already included on Windows 10/11)
 
-### Run in Development
+Run in dev mode:
 ```bash
 npm install
 npm run tauri dev
 ```
 
-### Build Windows Installer (`.exe`)
+Build the Windows installer:
 ```bash
 npm run tauri build -- --bundles nsis
 ```
-The compiled installer is generated at `src-tauri/target/release/bundle/nsis/`.
+
+The `.exe` installer will show up in `src-tauri/target/release/bundle/nsis/`.
